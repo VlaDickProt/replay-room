@@ -5,7 +5,7 @@
 Я **Qutik**. Этот проект я сделал **полностью на вайбкоде**. Хотел после катки быстро понять, где потерял темп, почему умер и что можно было сделать иначе. Так появился Replay Room.
 
 [Скачать для Windows](https://github.com/VlaDickProt/replay-room/releases/latest/download/ReplayRoom-Windows-x64.zip) · [Все версии](https://github.com/VlaDickProt/replay-room/releases) · [Сообщить об ошибке](https://github.com/VlaDickProt/replay-room/issues)
-
+![Главная страница Replay Room в теме «Qutik»](docs/image.png)
 ![Главная страница Replay Room в теме «Брудское»](docs/home.jpg)
 
 ## Как начать
