@@ -7,7 +7,7 @@
 [Скачать для Windows](https://github.com/VlaDickProt/replay-room/releases/latest/download/ReplayRoom-Windows-x64.zip) · [Все версии](https://github.com/VlaDickProt/replay-room/releases) · [Сообщить об ошибке](https://github.com/VlaDickProt/replay-room/issues)
 ![Главная страница Replay Room в теме «Qutik»](docs/image.png)
 ![Главная страница Replay Room в теме «Брудское»](docs/home.jpg)
-![Темы](docs/image.png)
+
 ## Как начать
 
 1. Скачай `ReplayRoom-Windows-x64.zip` из раздела **Releases** и распакуй его целиком в папку, где можно сохранять файлы.
