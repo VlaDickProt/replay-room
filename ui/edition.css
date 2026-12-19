@@ -1,0 +1,115 @@
+/* Qutik edition. Keep the illustration away from numbers and map labels. */
+.rrMark{display:block;flex:none;object-fit:contain}
+#home .brand{gap:12px}
+#home .signature{margin-left:5px}
+#home .rrMark{width:37px;height:37px}
+body[data-theme=qutik]{--signal:#ff543e;--action-ink:#130a09;--muted:#c8bdbc}
+body[data-theme=qutik] #app{--aurora:linear-gradient(110deg,#ff604a,#ffb385)}
+body[data-theme=qutik] #app button.primary{background:linear-gradient(105deg,#ff755d,#ff503b);color:#11090a}
+body[data-theme=qutik] #home h1{color:#fff7e9}
+body[data-theme=qutik] #home .settings svg{color:#ff8268}
+#coverArt{opacity:var(--cover-light,1)}
+body[data-scene=peaks] #landscape{opacity:calc(var(--cover-light,1) * .88)}
+body[data-scene=peaks].inmatch #landscape{opacity:calc(var(--cover-light,1) * .53)}
+body[data-scene=peaks]:not(.fx-scenery) #home{background:radial-gradient(ellipse at 75% 30%,var(--press),transparent 54%)}
+body.inmatch:not([data-scene=peaks]) #landscape{opacity:.105}
+body.inmatch #weather{opacity:.44}
+body.inmatch[data-theme=qutik]{background-color:var(--base);background-image:linear-gradient(132deg,var(--wash),transparent 40%),radial-gradient(ellipse at 96% 0%,#a1211d29,transparent 58%);background-attachment:fixed}
+body.inmatch[data-theme=qutik]:not(.fx-glow){background:var(--base)}
+#app #gamebar{
+ position:relative;isolation:isolate;overflow:hidden;
+ flex-wrap:nowrap;gap:14px;min-height:clamp(94px,8.4vw,145px);
+ background:linear-gradient(118deg,var(--wash),transparent 31%,var(--base) 78%,var(--fine)),var(--base);
+ border:1px solid var(--rim);border-radius:13px;
+ padding:14px clamp(17px,1.8vw,33px);margin-bottom:16px;
+}
+#app #gamebar:before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-2;
+ background:radial-gradient(var(--line) .65px,transparent 1px) 0 0/5px 5px;
+ mask-image:linear-gradient(125deg,#0007,transparent 21%,black 42%,black 67%,transparent 86%,#0007)
+}
+#app .matchTitle{max-width:37%;min-width:0;display:grid;gap:7px;justify-items:start}
+#app .matchTitle>.row{gap:9px}
+#app #top{font-weight:850;font-style:italic;letter-spacing:-.05em;line-height:1.04;font-size:clamp(25px,2.52vw,46px);gap:0;display:block;color:var(--ink);text-wrap:balance;padding-right:4px}
+#app #top:before{display:none}
+#app #match{display:flex;align-items:center;font-size:clamp(12px,.93vw,16px);line-height:1.5;gap:11px;word-spacing:1px;letter-spacing:.25px}
+#app #match:before{content:'';flex:none;width:21px;height:10px;background:repeating-linear-gradient(90deg,var(--signal) 0 4px,transparent 4px 8px);transform:skew(-27deg);margin-left:3px}
+#app .matchTools{display:grid;gap:7px;justify-items:stretch;width:clamp(155px,11vw,200px)}
+#app .matchTools :is(select,.settings){width:100%;border-radius:7px;font-size:13px;padding:8px 11px;background:var(--surface);font-weight:570;color:var(--ink);min-height:36px}
+#app .matchTools .settings{justify-content:flex-start;gap:10px}
+#app .matchTools .settings svg{width:17px;height:17px}
+#app .matchTools :is(select,.settings):hover{background-color:var(--wash);border-color:var(--line)}
+#app .matchTools select option{background:var(--bg)}
+/* Four still panels with independent framing, cut from the same cover. */
+#comic{position:absolute;inset:0 16% 0 30%;display:flex;z-index:-1;pointer-events:none;opacity:var(--cover-light,1);
+ mask-image:linear-gradient(105deg,transparent 2%,black 11%,black 89%,transparent 99%)}
+#comic i{flex:none;width:28%;margin-left:-3%;clip-path:polygon(15% 0,100% 0,85% 100%,0 100%);background:url(qutik-v2.png) no-repeat;background-size:640% auto}
+#comic i:first-child{margin-left:-1%;background-position:45.1% 29%}
+#comic i:nth-child(2){background-position:66.8% 5%}
+#comic i:nth-child(3){background-position:71.1% 64%}
+#comic i:nth-child(4){background-position:98% 26%}
+body[data-scene=sentinel] #comic{background:url(sentinel.png) 70% 31%/130% auto;filter:var(--tint,none)}
+body:not([data-scene=qutik]) #comic i{display:none}
+body[data-scene=peaks] #comic{background:linear-gradient(175deg,transparent,var(--press));mask-image:linear-gradient(90deg,transparent,black 25%,black 80%,transparent)}
+body[data-scene=peaks] #comic:before,body[data-scene=peaks] #comic:after{content:'';position:absolute;inset:0;background:linear-gradient(150deg,var(--a),var(--accent));clip-path:polygon(0 100%,17% 48%,25% 63%,51% 9%,60% 32%,63% 28%,71% 56%,84% 31%,100% 100%);opacity:.69}
+body[data-scene=peaks] #comic:after{background:var(--base);clip-path:polygon(0 100%,17% 48%,15% 76%,20% 67%,25% 74%,51% 9%,43% 55%,51% 45%,49% 62%,63% 28%,63% 63%,72% 68%,84% 31%,83% 75%,100% 100%)}
+#app aside .primary{font-weight:720;border-radius:8px}
+#app #nav button.on{background:linear-gradient(104deg,color-mix(in srgb,var(--signal) 20%,transparent),var(--fine));box-shadow:inset 3px 0 var(--signal);border-radius:3px 9px 9px 3px;color:var(--ink)}
+#app #nav button.on svg,#app #nav button:hover svg{color:var(--signal)}
+#app #nav button.on:after{width:13px;height:11px;rotate:0deg;transform:skew(-24deg);box-shadow:none;background:repeating-linear-gradient(90deg,var(--signal) 0 3px,transparent 3px 6px)}
+#app .sidePrint{display:none}
+@media(min-width:1161px){
+ #app main{padding-block-start:clamp(16px,1.65vw,34px)}
+ #app aside{background:linear-gradient(158deg,var(--wash),transparent 26%),color-mix(in srgb,var(--base) 91%,transparent);backdrop-filter:var(--frost)}
+ #app aside .brand{gap:10px;font-weight:770;margin:0 0 15px 7px;letter-spacing:-.75px}
+ #app aside .primary{padding:12px 10px}
+ #app aside .over{padding-top:15px}
+ #app #nav button{font-size:14px;padding-block:10px}
+ #app #nav button.on{font-weight:700}
+ #app .sidePrint{position:relative;display:block;pointer-events:none;flex:1 1 190px;min-height:0;max-height:230px;margin:2px -16px -6px;overflow:hidden;opacity:var(--cover-light,1);mask-image:linear-gradient(transparent,black 26%,black 70%,transparent)}
+ #app .sidePrint:before{content:"";position:absolute;inset:0;background:url(meepo.png) center 39%/cover;filter:saturate(.91) contrast(1.09)}
+ #app .sidePrint:after{content:'';position:absolute;inset:0;background:linear-gradient(125deg,var(--signal) 3%,transparent 33%,transparent 77%,var(--signal)),radial-gradient(var(--base) .5px,transparent .8px) 0 0/4px 4px;opacity:.38}
+ body[data-scene=sentinel] #app .sidePrint:before{background:url(sentinel.png) 80% 36%/cover;filter:var(--tint,none)}
+ body[data-scene=peaks] #app .sidePrint{display:none}
+ #app #backHome{display:flex;align-items:center;justify-content:center;min-height:39px;font-weight:600;flex-shrink:0;border-radius:8px}
+}
+@media(min-width:1161px) and (max-height:760px){
+ #app #nav button{padding-block:7px;min-height:31px}
+ #app aside .brand{margin-bottom:5px}
+ #app aside .over{padding-block:8px 3px}
+ #app #gamebar{min-height:90px;padding-block:9px}
+}
+@media(max-height:630px){#app .sidePrint{display:none}}
+@media(max-width:1160px){
+ #app #gamebar{padding:10px 16px}
+ #app #nav button.on{box-shadow:inset 0 -2px var(--signal);border-radius:7px 7px 0 0}
+ #app #miniHome{padding:4px 9px;border-radius:6px}
+ #app #comic{inset-inline:31% 18%}
+ #app .matchTools{gap:5px}
+}
+@media(max-width:910px){
+ #app #comic{inset-inline:36% 20%}
+ #app #comic i:nth-child(2),#app #comic i:nth-child(4){display:none}
+ #app #comic i{width:55%;margin-left:-5%}
+ #app #match{font-size:11px}
+ #app #top{font-size:23px}
+ #app .matchTools{width:146px}
+ #app .matchTools span{display:inline}
+}
+@media(max-width:725px){
+ #app .matchTitle{max-width:53%}
+ #app #comic{inset-inline:46% 22%}
+ #app #comic i:first-child{display:none}
+ #app #comic i:nth-child(3){width:100%;margin-left:0}
+ #app #gamebar{padding:9px 10px}
+ #app #match{gap:6px}
+ #app #top{font-size:21px}
+}
+@media(max-width:560px){
+ #app #gamebar{align-items:flex-start;flex-direction:column;gap:12px}
+ #app #comic{inset:0 0 28% 58%}
+ #app .matchTools{display:flex;width:100%;gap:8px}
+ #app .matchTitle{max-width:75%}
+ #app .matchTools :is(select,.settings){flex:1;min-width:0}
+}
+

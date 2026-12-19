@@ -1,0 +1,325 @@
+/* Replay Room • Qutik */
+#app{
+ --surface:color-mix(in srgb,var(--card) 65%,var(--base));
+ --inkwash:color-mix(in srgb,var(--signal) 12%,transparent);
+ --comic:800 italic 1em/1.12 "Segoe UI Variable Display","Segoe UI",sans-serif;
+ --cuts:repeating-linear-gradient(90deg,currentColor 0 23%,transparent 23% 38%);
+ --screen:radial-gradient(currentColor 1.05px,transparent 1.3px) 0 0/5px 5px;
+ --shot:linear-gradient(112deg,color-mix(in srgb,var(--signal) 85%,#fff),var(--signal));
+ --notch:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%);
+ --rim:color-mix(in srgb,var(--ink) 13%,transparent);
+ --fine:color-mix(in srgb,var(--a) 8%,transparent);
+ --quiet:color-mix(in srgb,var(--ink) 69%,var(--bg));
+ --aurora:linear-gradient(115deg,var(--a),var(--b));
+ --plate:linear-gradient(125deg,#ffffff06,transparent 55%),var(--surface);
+ --seam:inset 0 1px 0 #ffffff06,0 6px 21px #0001;
+ font-variant-numeric:tabular-nums;
+}
+#app :is(h1,h2,.teamlabel,.focus){font-family:"Segoe UI Variable Display","Segoe UI",sans-serif;font-weight:650;letter-spacing:-.035em}
+#app button{transition:background-color .18s,transform .18s,color .18s,box-shadow .18s,border-color .18s,opacity .18s}
+#app select,#app .settings{border:1px solid var(--rim);border-radius:10px;background-color:var(--surface)}
+#app select:hover,#app .settings:hover{border-color:var(--line)}
+#app main{padding-block:clamp(15px,2.4vh,30px) 40px;padding-inline:clamp(18px,2.25vw,48px)}
+#app aside{
+ background:linear-gradient(162deg,var(--fine),transparent 30%),color-mix(in srgb,var(--base) 87%,transparent);
+ border-color:var(--rim)
+}
+#app aside .primary{border-radius:10px;box-shadow:none}
+#app aside .primary:hover{box-shadow:var(--light)}
+#app aside>.over{color:var(--quiet);letter-spacing:.18em}
+#app #nav button{
+ color:var(--muted);font-weight:500;position:relative;
+ border-radius:9px;min-height:38px;line-height:1.28
+}
+#app #nav button svg{width:18px;height:18px;color:var(--quiet);stroke-width:1.65}
+#app #nav button:hover{background:var(--wash);color:var(--ink)}
+#app #nav button.on{
+ color:var(--a);font-weight:650;box-shadow:inset 0 0 0 1px var(--rim);
+ background:linear-gradient(100deg,var(--press),var(--fine) 75%,transparent)
+}
+#app #nav button:is(.on,:hover) svg{color:var(--a)}
+#app #backHome{color:var(--muted);text-align:left;background:transparent;border:1px solid var(--rim)}
+#app #backHome:hover{background:var(--wash);color:var(--ink)}
+@media(min-width:1161px){
+ #app #nav{gap:4px}
+ #app aside{padding:clamp(15px,3vh,32px) 16px 16px}
+ #app #nav button.on:after{
+  content:'';position:absolute;right:13px;width:6px;height:6px;rotate:45deg;
+  background:var(--a);box-shadow:var(--light)
+ }
+ #app #nav button:is(:nth-child(4),:nth-child(9)){margin-top:16px}
+ #app #nav button:is(:nth-child(4),:nth-child(9)):before{
+  content:'';position:absolute;inset:-11px 8px auto;height:1px;background:var(--rim)
+ }
+}
+@media(min-width:1161px) and (max-height:740px){
+ #app aside .brand{margin-bottom:7px}
+ #app aside>.over{padding-top:10px}
+ #app #nav button{min-height:32px;padding-block:6px}
+}
+@media(max-width:1160px){
+ #app aside{position:sticky;top:0;background-color:var(--base);border-bottom:1px solid var(--rim)}
+ #app #nav{display:flex;overflow-x:auto;min-width:0;padding:2px;scrollbar-width:thin}
+ #app #nav button{gap:7px;font-size:13px;flex-shrink:0}
+ #app aside>.primary{padding:10px 12px}
+}
+#app #gamebar{margin-bottom:18px}
+#app #match{color:var(--muted);font-weight:500;word-spacing:2px}
+#app #top{
+ display:inline-flex;align-items:center;gap:12px;line-height:1.2;
+ font-size:clamp(22px,1.97vw,33px);letter-spacing:-.04em;font-weight:680
+}
+#app #top:before{
+ content:'';width:11px;height:19px;
+ background:var(--aurora);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%,50% 0,50% 24%,27% 50%,50% 76%,73% 50%,50% 24%)
+}
+#app :is(.card,.box,.stats>div){
+ background:var(--plate);border:1px solid var(--rim);border-radius:12px;
+ box-shadow:var(--seam);animation-duration:.24s
+}
+/* Directional ink and a screened texture keep the lead and the draft distinct. */
+#app .feature{
+ position:relative;isolation:isolate;overflow:hidden;padding:clamp(17px,1.5vw,27px) clamp(20px,2vw,34px);
+ background:linear-gradient(111deg,var(--inkwash),transparent 45%,var(--fine)),var(--surface);
+ border-color:var(--stroke)
+}
+#app .feature:before,#app .feature:after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1
+}
+#app .feature:before{
+ color:var(--signal);opacity:.28;background:var(--screen);
+ mask-image:linear-gradient(114deg,black,transparent 21%,transparent 68%,#0007)
+}
+#app .feature:after{
+ background:linear-gradient(114deg,var(--signal) 0 7%,transparent 7% 7.65%,var(--signal) 7.65% 8.15%,transparent 8.15% 9.1%,var(--signal) 9.1% 9.35%,transparent 9.35% 92%,var(--wash) 92%);
+ opacity:.22
+}
+.fx-glow #app .feature{box-shadow:inset 50px 0 76px -40px var(--inkwash),var(--seam)}
+#app .feature .over{color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.18em}
+#app .feature h2{font:var(--comic);font-size:clamp(24px,2.1vw,36px);margin-top:5px}
+#app .feature h2 small{font-weight:550;font-style:normal;letter-spacing:0;font-size:13px;color:var(--quiet)}
+#app .feature .focus{font-size:clamp(20px,1.6vw,27px);margin-top:4px;font-weight:750}
+#app .feature>button.on,#app #special .primary,#app #play,#app #loadmore{
+ color:var(--action-ink);background:var(--shot);font-weight:700;box-shadow:inset 0 1px #fff3;border-radius:7px
+}
+#app .feature>button.on{font-size:14px;padding:11px 18px}
+#app .feature>button.on:hover,#app #play:hover,#app #loadmore:hover{transform:translateY(-2px);filter:brightness(1.09)}
+#app .feature.row>div:first-child{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:18px}
+#app .feature.row :is(.over,h2){grid-column:2}
+#app .rr-medal{
+ grid-row:1 / 3;grid-column:1;position:relative;padding:0;isolation:isolate;
+ width:clamp(76px,6.6vw,106px);aspect-ratio:1.41;transform:skewX(-9deg);
+ background:linear-gradient(140deg,#fff1c6,var(--gold) 32%,#8c5a14);border-radius:6px
+}
+#app .rr-medal img{display:block;width:100%;height:100%;border-radius:inherit;object-fit:cover;padding:2px}
+#app .rr-medal:hover{transform:translateY(-2px) skewX(-9deg)}
+#app .rr-medal:after{
+ content:'';position:absolute;bottom:-6px;left:-3px;background:var(--gold);
+ width:21px;height:16px;clip-path:polygon(0 10%,32% 40%,50% 0,68% 40%,100% 10%,85% 78%,50% 100%,15% 78%)
+}
+#app .duo{gap:18px;margin-block:18px}
+#app .duo .box{
+ --side:var(--green);--hint:color-mix(in srgb,var(--side) 8%,transparent);
+ background:linear-gradient(164deg,var(--hint),transparent 42%),var(--surface);
+ padding:16px 14px 12px;min-width:0;position:relative;isolation:isolate
+}
+#app .duo .box:last-child{--side:var(--red)}
+#app .duo .box:before{
+ content:'';position:absolute;height:2px;left:21px;top:-1px;width:19%;
+ background:var(--side);transform:skewX(-35deg)
+}
+#app .duo .box>.row{padding-inline:7px}
+#app .duo .box:after{
+ content:"";position:absolute;inset:0 0 auto auto;width:46%;height:65px;pointer-events:none;
+ color:var(--side);background:var(--screen);mask-image:linear-gradient(200deg,#000,transparent 69%);opacity:.19;z-index:-1
+}
+#app .teamlabel{font:var(--comic);font-size:23px;gap:10px}
+#app .teamlabel+small:not(:empty){
+ font-size:12px;color:var(--side);font-weight:650;letter-spacing:.02em;
+ background:var(--hint);border-radius:6px;padding:3px 10px
+}
+#app .teamrow{
+ grid-template-columns:minmax(0,1fr) 76px 53px 62px;
+ gap:8px;padding:clamp(8px,1.2vh,13px) 9px;border-radius:6px;line-height:1.35;
+}
+#app .teamrow.head{
+ color:var(--quiet);font-size:11px;letter-spacing:.045em;font-weight:600;
+ padding-block:12px 9px;border-bottom:1px solid var(--rim);border-radius:0;margin-bottom:4px
+}
+#app .who img{width:clamp(52px,4.1vw,74px);aspect-ratio:1.72;object-fit:cover;border-radius:4px;clip-path:var(--notch);flex:none}
+#app .who small{color:var(--quiet);margin-top:2px}
+#app .teamrow:hover:not(.head){background-color:var(--wash)}
+#app .teamrow.active{
+ background:linear-gradient(100deg,var(--inkwash),var(--fine));
+ box-shadow:inset 0 0 0 1px var(--line),inset 3px 0 var(--signal)
+}
+#app .teamrow.active .who strong{color:var(--a)}
+#app .teamrow b:last-child{position:relative;justify-self:end;min-width:50px}
+#app .teamrow b:last-child:after{
+ content:'';position:absolute;right:0;left:0;bottom:-6px;
+ height:3px;border-radius:4px;background:linear-gradient(to left,currentColor var(--extent),var(--rim) 0);
+ animation:fillbar .45s ease-out;transform-origin:right
+}
+#app .valuegrid{gap:0 32px}
+#app .valuegrid .row{padding-block:10px}
+#app .valuegrid small{margin-left:auto}
+#app .valuegrid b{min-width:85px;text-align:right;position:relative}
+#app .valuegrid b:after{
+ content:"";position:absolute;height:2px;inset:auto 0 -4px 0;
+ background:linear-gradient(90deg,var(--signal) var(--points,0%),var(--rim) 0)
+}
+#app .chart{margin:12px 0;background:repeating-linear-gradient(90deg,var(--fine),var(--fine) 1px,transparent 1px,transparent 10%)}
+#app .chart polyline{stroke-linejoin:round}
+#app .card details{padding-top:6px}
+#app .card summary{color:var(--a)}
+
+#app .feature:not(.row) h2{display:flex;align-items:center;gap:11px}
+#app .sharebar{position:relative;height:9px;margin-block:18px;transform:skew(-25deg);border-radius:1px}
+#app .sharebar:after{content:'';position:absolute;left:50%;top:0;width:2px;height:100%;background:var(--base)}
+#app .stage{padding:18px 0}
+#app .stage:last-child{padding-bottom:0}
+#app .stage .row:first-child>span{font-size:17px;font-weight:640}
+#app .stage .row:first-child small{color:var(--ink);font-weight:600}
+#app .stage .row+.row small,#app .picks b{font:var(--comic);font-size:16px;color:var(--muted)}
+#app .stage:last-child .row:first-child small{color:var(--a)}
+#app .stage:last-child .row:first-child span{font-size:19px}
+#app .stage .row+.row small{transform:rotate(-7deg);color:var(--a)}
+#app .stage .row+.row{flex-wrap:nowrap}
+#app .teamfaces{flex:1;min-width:0;gap:7px}
+#app .teamfaces:last-child{justify-content:flex-end}
+#app .avatar{max-width:122px;border-radius:5px;clip-path:var(--notch)}
+#app .avatar.fresh{border-color:var(--green)}
+#app .teamfaces:last-child .avatar.fresh{border-color:var(--red)}
+#app .axis i{max-width:100%;height:6px}
+#app .axis>div{background:linear-gradient(var(--fine),var(--fine)) bottom/100% 6px no-repeat}
+#app .axis small{display:inline-block;margin-bottom:4px}
+#app #personal{gap:6px;margin-block:4px 17px}
+#app .picks button{opacity:.76;border-radius:5px;border-color:var(--rim);clip-path:polygon(7% 0,100% 0,100% 100%,0 100%,0 13%)}
+#app .picks button:is(:hover,.active){opacity:1;border:2px solid var(--signal)}
+#app .picks span{background:var(--base);padding-inline:3px}
+#app .picks button.active:before{
+ content:"";position:absolute;inset:0 auto auto 0;height:6px;width:28%;transform:skewX(-25deg);color:var(--signal);background:var(--cuts)
+}
+#app #header{
+ border-radius:8px;padding:0 14px 0 0;margin-bottom:16px;
+ background:linear-gradient(105deg,var(--surface) 30%,transparent 71%,var(--surface))
+}
+#app .hero .crest{
+ border:0;background:var(--signal);border-radius:7px;box-shadow:none;padding-right:4px;
+ clip-path:polygon(0 0,100% 0,85% 100%,0 100%);overflow:hidden
+}
+#app .hero .crest img{clip-path:inherit}
+#app .hero h1{font:var(--comic);font-size:clamp(23px,2vw,34px)}
+#app .hero{gap:9px;min-width:0}
+#app .hero>div:last-child{min-width:0;overflow-wrap:anywhere}
+#app .hero .crest{flex-shrink:0}
+#app .hero p{margin-top:3px;font-size:14px}
+#app .badge{background:transparent;box-shadow:inset 0 0 0 1px currentColor;letter-spacing:.02em;padding:5px 13px}
+#app .stats>div{padding:13px 15px;border-radius:10px}
+#app .stats>div:hover{border-color:var(--line)}
+#app .stats b{font-size:clamp(23px,2vw,32px);font-weight:650}
+#app .stats small{font-size:12px}
+#app .stats small:last-child{color:var(--quiet)}
+#app .stats svg{width:18px}
+#app .stats span:before{
+ content:'';position:absolute;inset:0 0 auto auto;width:96px;height:90px;opacity:.29;
+ background:var(--screen);mask-image:linear-gradient(225deg,#000,transparent 57%);pointer-events:none
+}
+#app .stats span:after{
+ content:"";position:absolute;inset:auto auto 0 16px;width:34px;height:2px;transform:skew(-24deg);background:currentColor
+}
+#app .box>h2,#app .mapbox h2{display:flex;align-items:center;gap:12px}
+#app .box>h2:before,#app .mapbox h2:before{
+ content:"";width:20px;height:13px;transform:skew(-25deg);margin-left:3px;
+ color:var(--signal);background:var(--cuts);flex-shrink:0
+}
+#app .case .mark{border-radius:1px;transform:skew(-19deg);width:5px;height:15px}
+#app .case p{margin-block:8px 11px}
+#app .case button{border:1px solid var(--stroke);border-radius:6px;color:var(--a);font-weight:700}
+#app .case button:hover{background:var(--shot);color:var(--action-ink)}
+#app .case h3{font-weight:660;letter-spacing:-.02em}
+#app .case .advice{background:linear-gradient(105deg,var(--inkwash),var(--fine));border-left:3px solid var(--signal);border-radius:3px 7px 7px 3px;line-height:1.52}
+#app .barline.row{margin-top:0;padding-block:9px;border-bottom:1px solid var(--fine)}
+#app .barline.row:first-of-type{margin-top:12px}
+#app .barline.row:not([onclick]){cursor:default}
+#app .barline.row .tiny{width:31px;height:29px;object-fit:cover;border-radius:5px}
+#app .barline.row time{font-weight:650;font-size:13px;color:var(--a)}
+#app .barline[onclick]:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+#app .barline[onclick]:is(:focus-visible,:hover) time{background:var(--shot);color:var(--action-ink)}
+#app .barline .track{border-radius:2px;transform:skewX(-24deg);height:8px}
+#app .mapbox{top:12px}
+#app .tabs{border:1px solid var(--rim);padding:3px}
+#app .tabs button{border-radius:8px}
+#app .tabs button.on{background:var(--inkwash);box-shadow:inset 0 -2px var(--signal);color:var(--ink);font-weight:650}
+#app .mapwrap{border-radius:12px;outline:1px solid var(--line);outline-offset:3px;margin-block:18px}
+#app .mapwrap:after{
+ content:"";position:absolute;inset:-4px;pointer-events:none;
+ background:linear-gradient(90deg,var(--green) 15px,transparent 15px) left bottom/100% 3px no-repeat,
+            linear-gradient(0deg,var(--green) 15px,transparent 15px) left bottom/3px 100% no-repeat,
+            linear-gradient(-90deg,var(--red) 15px,transparent 15px) right top/100% 3px no-repeat,
+            linear-gradient(180deg,var(--red) 15px,transparent 15px) right top/3px 100% no-repeat;
+ border-radius:0
+}
+#app #play{padding:7px 11px;font-size:13px}
+#app #seek{accent-color:var(--signal)}
+#app #speed{min-width:51px}
+#app #clock{background:none;font-weight:650;padding:0}
+#app #info{line-height:1.55}
+#app #catalogue button{border:1px solid var(--rim);background:linear-gradient(150deg,var(--fine),transparent);border-radius:7px}
+#app #catalogue img{border-radius:5px}
+#app #catalogue small{line-height:1.28}
+#app #findicon:focus{outline:1px solid var(--a)}
+#app #findicon{color:var(--ink)}
+#app #loadmore{padding:11px 18px}
+#app #catalogue button:hover{border-color:var(--line);transform:translateY(-2px)}
+@media(min-width:961px) and (max-width:1280px){
+ #app .duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ #app .duo .box{padding-inline:10px}
+ #app .teamrow{grid-template-columns:minmax(0,1fr) 68px 43px 54px;font-size:13px;gap:6px;padding-inline:6px}
+ #app .who{gap:7px}
+ #app .who img{width:46px}
+ #app .teamrow.head{letter-spacing:0}
+}
+@media(max-width:1160px){
+ #app .mapbox{top:78px}
+ #app .case button{padding-inline:6px}
+ #app .stats>div{padding:11px}
+ #app .stats{gap:8px}
+}
+@media(max-width:960px){
+ #app .feature.row>div:first-child{column-gap:12px}
+ #app .feature .over{font-size:9px;letter-spacing:.11em}
+ #app .feature h2{font-size:22px}
+ #app .feature>button.on{font-size:13px;padding:9px 11px}
+ #app .feature.row{padding:15px}
+ #app .rr-medal{width:67px}
+ #app .feature .focus{font-size:18px}
+ #app .teamrow{padding:8px}
+ #app .duo{gap:12px;margin-block:12px}
+ #app .axis{gap:9px}
+ #app .stats svg{display:none}
+}
+@media(max-width:760px){
+ #app #gamebar{gap:13px}
+ #app #match{font-size:12px}
+ #app .feature.row{display:grid;grid-template-columns:1fr auto}
+ #app .feature.row>div:first-child{grid-column:1/-1}
+ #app .teamrow{grid-template-columns:minmax(0,1fr) 68px 42px 53px;gap:7px;padding:8px 6px}
+ #app .who img{display:block;width:47px}
+ #app .who{gap:7px}
+ #app .teamfaces{gap:3px}
+ #app .avatar{border-radius:5px}
+ #app .feature:not(.row) h2{font-size:19px;gap:5px}
+ #app .feature:not(.row) h2 svg{width:16px}
+ #app .feature:not(.row) .row{flex-wrap:nowrap}
+ #app .feature:not(.row) .row small{text-align:center}
+ #app .axis{font-size:13px}
+}
+@media(max-width:500px){
+ #app .teamrow .who img,#app .feature:not(.row) .row small,#app .feature:not(.row) h2 svg{display:none}
+ #app .teamrow{gap:3px;font-size:12px}
+ #app .teamrow.head{font-size:10px;letter-spacing:0}
+ #app .duo .box{padding-inline:8px}
+ #app .feature:not(.row){padding:12px}
+ #app .axis{grid-template-columns:1fr 112px 1fr;font-size:12px}
+}

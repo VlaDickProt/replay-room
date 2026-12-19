@@ -1,0 +1,72 @@
+/* Брудское · static manga art and independent palette */
+body[data-theme=brood]{
+ --signal:#ff3655;--action-ink:#130508;--muted:#d1bdc6;--ink:#fff5ee;
+ --stroke:#ffc5cc24;--line:#fa687c65;--wash:#ff627814;--press:#ff4c6629;
+ --red:#ff808d;--green:#73e8cd;
+}
+body[data-theme=brood].fx-glow{
+ background:radial-gradient(ellipse at 75% 21%,#93052841,transparent 58%),
+ radial-gradient(ellipse at 2% 91%,#53112838,transparent 52%),var(--base);
+ background-attachment:fixed
+}
+body[data-theme=brood] #weather{opacity:.65;mask-image:none}
+body[data-theme=brood].inmatch #weather{opacity:.29}
+body[data-theme=brood] #home h1{color:#fff3ea}
+body[data-theme=brood] #app{--aurora:linear-gradient(115deg,#ff3557,#ff977d)}
+body[data-theme=brood] :is(#launchDemo,#app button.primary,#design .primary){
+ color:var(--action-ink);background:linear-gradient(110deg,#ff6574 0%,#ff3e59 75%,#f8324d)
+}
+body[data-theme=brood] #gamebar{border-color:#ff85952e;background:linear-gradient(115deg,#4a0d2059,transparent 45%,#47132145),var(--base)}
+body[data-theme=brood] .kicker i,body[data-theme=brood] #loading .studio-ink{
+ transform:none;background:url(brood-emblem.svg) center/contain no-repeat;
+ width:22px;height:22px;margin:0
+}
+body[data-theme=brood] #loading .studio-ink{width:37px;height:37px}
+body[data-theme=brood] #home .settings svg{color:#ff6b80}
+body[data-theme=brood] #app #nav button.on{background:linear-gradient(112deg,#dd1d4242,#be0f280d)}
+body[data-theme=brood] #app #nav button.on:after{background:url(brood-emblem.svg) center/contain no-repeat;transform:none;width:15px;height:15px}
+body[data-theme=brood] #app .sidePrint:after{opacity:.16}
+body[data-theme=brood] #vault{border-color:#ff556e4f}
+body[data-theme=brood] .query:focus-within{border-color:#ff5a77b0}
+body[data-theme=brood] #home .introtext p{color:#fff2f0}
+body[data-scene=brood] #coverArt:before{background-image:url(brood.png)}
+[data-cover=brood]{background:url(brood.png) 83% 35%/168% auto}
+body[data-scene=brood] #loading .studio-poster:before{background:url(brood.png) right 18%/cover}
+body[data-scene=brood] #app .sidePrint:before{background:url(brood.png) 79.5% 2%/310% auto no-repeat;filter:none}
+body[data-scene=brood] #app .sidePrint{max-height:200px}
+body[data-scene=brood] #comic i{display:block;background-image:url(brood.png)}
+body[data-scene=brood] #comic i:first-child{background-position:45.5% 53%}
+body[data-scene=brood] #comic i:nth-child(2){background-position:80.8% 0%;background-size:442% auto}
+body[data-scene=brood] #comic i:nth-child(3){background-position:65.7% 48%}
+body[data-scene=brood] #comic i:nth-child(4){background-position:90.5% 41%}
+#design #swatches button[data-palette=brood]{
+ grid-column:1/-1;align-items:center;justify-content:flex-start;gap:12px;padding:0 20px;
+ font-size:19px;font-style:italic;letter-spacing:-.4px;font-weight:800;
+ height:clamp(58px,8.5vh,90px)
+}
+#design #swatches [data-palette=brood] .sample{background:linear-gradient(100deg,#160810 4%,#480718 34%,transparent 65%),url(brood.png) 79% 14% / 128% auto}
+#design #swatches [data-palette=brood] .sample:after{background:linear-gradient(0deg,#0006,transparent 33%)}
+#design #swatches [data-palette=brood] .sample svg{display:none}
+#design #swatches [data-palette=brood]:before{content:'';width:30px;height:30px;background:url(brood-emblem.svg) center/contain no-repeat}
+#design #coverChoices{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#design #coverChoices button{font-size:12px}
+#design #coverChoices [data-scene-option=brood]:before{background:url(brood.png) 80% 36%/cover no-repeat}
+@media(min-width:1131px){
+ body[data-scene=brood] #home .covers{right:-2.2vw}
+}
+@media(max-width:910px){
+ body[data-scene=brood] #comic i:first-child,body[data-scene=brood] #comic i:nth-child(4){display:none}
+ body[data-scene=brood] #app #comic i:nth-child(2){display:block;background-size:475% auto;background-position:80% 1%}
+}
+@media(max-width:725px){
+ body[data-scene=brood] #comic i:nth-child(3){display:none}
+ body[data-scene=brood] #app #comic i:nth-child(2){width:100%;margin-left:0;background-size:420% auto;background-position:81% 2%}
+}
+@media(max-width:840px){
+ #home .covers{gap:5px;padding:5px}
+ #home .covers button{width:38px;height:27px}
+}
+@media(max-width:435px){
+ #design #coverChoices{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
